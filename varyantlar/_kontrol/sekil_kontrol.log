@@ -1,0 +1,37 @@
+torch 2.0.1+cu117 · cihaz CPU (GPU kullanılmadı)
+OK  H01 PatchTST+MA25                          H=96   çıktı (2, 96, 7)  param 3,760,832 (ebeveyn 3,751,520, Δ +9,312)  max|Δçıktı| 1.18
+OK  H02 iTransformer+MA25                      H=96   çıktı (2, 96, 7)  param   850,880 (ebeveyn 841,568, Δ +9,312)  max|Δçıktı| 1.34
+OK  H04 iTransformer norm kapalı               H=96   çıktı (2, 96, 7)  param   841,568 (ebeveyn 841,568, Δ +0)  max|Δçıktı| 3.74
+OK  H06 PatchTST+DFT5                          H=96   çıktı (2, 96, 7)  param 3,760,832 (ebeveyn 3,751,520, Δ +9,312)  max|Δçıktı| 0.533
+OK  H06 iTransformer+DFT5                      H=96   çıktı (2, 96, 7)  param   850,880 (ebeveyn 841,568, Δ +9,312)  max|Δçıktı| 0.447
+OK  H03 PatchTST P8/S4                         H=96   çıktı (2, 96, 7)  param 4,337,248 (ebeveyn 3,751,520, Δ +585,728)  max|Δçıktı| 1.8
+OK  H03 PatchTST P24/S12                       H=96   çıktı (2, 96, 7)  param 3,559,008 (ebeveyn 3,751,520, Δ -192,512)  max|Δçıktı| 2.07
+OK  H03 PatchTST P32/S16                       H=96   çıktı (2, 96, 7)  param 3,464,800 (ebeveyn 3,751,520, Δ -286,720)  max|Δçıktı| 1.97
+OK  H01 PatchTST+MA25                          H=192  çıktı (2, 192, 7)  param 4,360,064 (ebeveyn 4,341,440, Δ +18,624)  max|Δçıktı| 1.22
+OK  H02 iTransformer+MA25                      H=192  çıktı (2, 192, 7)  param   884,864 (ebeveyn 866,240, Δ +18,624)  max|Δçıktı| 1.41
+OK  H04 iTransformer norm kapalı               H=192  çıktı (2, 192, 7)  param   866,240 (ebeveyn 866,240, Δ +0)  max|Δçıktı| 3.74
+OK  H06 PatchTST+DFT5                          H=192  çıktı (2, 192, 7)  param 4,360,064 (ebeveyn 4,341,440, Δ +18,624)  max|Δçıktı| 0.562
+OK  H06 iTransformer+DFT5                      H=192  çıktı (2, 192, 7)  param   884,864 (ebeveyn 866,240, Δ +18,624)  max|Δçıktı| 0.467
+OK  H03 PatchTST P8/S4                         H=192  çıktı (2, 192, 7)  param 5,516,992 (ebeveyn 4,341,440, Δ +1,175,552)  max|Δçıktı| 1.94
+OK  H03 PatchTST P24/S12                       H=192  çıktı (2, 192, 7)  param 3,952,320 (ebeveyn 4,341,440, Δ -389,120)  max|Δçıktı| 2.13
+OK  H03 PatchTST P32/S16                       H=192  çıktı (2, 192, 7)  param 3,759,808 (ebeveyn 4,341,440, Δ -581,632)  max|Δçıktı| 2.15
+OK  H01 PatchTST+MA25                          H=336  çıktı (2, 336, 7)  param 5,258,912 (ebeveyn 5,226,320, Δ +32,592)  max|Δçıktı| 1.22
+OK  H02 iTransformer+MA25                      H=336  çıktı (2, 336, 7)  param 3,411,616 (ebeveyn 3,379,024, Δ +32,592)  max|Δçıktı| 1.39
+OK  H04 iTransformer norm kapalı               H=336  çıktı (2, 336, 7)  param 3,379,024 (ebeveyn 3,379,024, Δ +0)  max|Δçıktı| 4.17
+OK  H06 PatchTST+DFT5                          H=336  çıktı (2, 336, 7)  param 5,258,912 (ebeveyn 5,226,320, Δ +32,592)  max|Δçıktı| 0.549
+OK  H06 iTransformer+DFT5                      H=336  çıktı (2, 336, 7)  param 3,411,616 (ebeveyn 3,379,024, Δ +32,592)  max|Δçıktı| 0.577
+OK  H03 PatchTST P8/S4                         H=336  çıktı (2, 336, 7)  param 7,286,608 (ebeveyn 5,226,320, Δ +2,060,288)  max|Δçıktı| 2.17
+OK  H03 PatchTST P24/S12                       H=336  çıktı (2, 336, 7)  param 4,542,288 (ebeveyn 5,226,320, Δ -684,032)  max|Δçıktı| 2.22
+OK  H03 PatchTST P32/S16                       H=336  çıktı (2, 336, 7)  param 4,202,320 (ebeveyn 5,226,320, Δ -1,024,000)  max|Δçıktı| 2.17
+OK  H01 PatchTST+MA25                          H=720  çıktı (2, 720, 7)  param 7,655,840 (ebeveyn 7,586,000, Δ +69,840)  max|Δçıktı| 1.39
+OK  H02 iTransformer+MA25                      H=720  çıktı (2, 720, 7)  param 3,645,856 (ebeveyn 3,576,016, Δ +69,840)  max|Δçıktı| 1.45
+OK  H04 iTransformer norm kapalı               H=720  çıktı (2, 720, 7)  param 3,576,016 (ebeveyn 3,576,016, Δ +0)  max|Δçıktı| 4.17
+OK  H06 PatchTST+DFT5                          H=720  çıktı (2, 720, 7)  param 7,655,840 (ebeveyn 7,586,000, Δ +69,840)  max|Δçıktı| 0.63
+OK  H06 iTransformer+DFT5                      H=720  çıktı (2, 720, 7)  param 3,645,856 (ebeveyn 3,576,016, Δ +69,840)  max|Δçıktı| 0.607
+OK  H03 PatchTST P8/S4                         H=720  çıktı (2, 720, 7)  param 12,005,584 (ebeveyn 7,586,000, Δ +4,419,584)  max|Δçıktı| 2.44
+OK  H03 PatchTST P24/S12                       H=720  çıktı (2, 720, 7)  param 6,115,536 (ebeveyn 7,586,000, Δ -1,470,464)  max|Δçıktı| 2.5
+OK  H03 PatchTST P32/S16                       H=720  çıktı (2, 720, 7)  param 5,382,352 (ebeveyn 7,586,000, Δ -2,203,648)  max|Δçıktı| 2.64
+OK  H04 ilk ağırlıklar ebeveynle bit-bit aynı: True
+OK  DFT: mevsim+kalan=girdi (max hata 9.54e-07); mevsim ortalaması≈0 (4.90e-08)
+
+TÜMÜ GEÇTİ (34 kontrol)
