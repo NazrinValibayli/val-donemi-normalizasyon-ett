@@ -8,7 +8,7 @@
 Aşağıdaki çalışmanın eksiksiz deney kodu, bileşen varyantları, ön-kayıtlı hipotez kartları, deney kuyrukları, koşum kayıtları ve analiz çıktıları:
 
 > **Ayrıştırma ve Normalizasyon Uzun-Ufuk Tahminini Ne Zaman Güçlendirir? PatchTST/iTransformer Üzerine Bir İnceleme**  
-> **Yazar:** Nazrin VALIBAYLI (`250801904@ostimteknik.edu.tr`) · **Danışman:** İlker YONCACI — OSTİM Teknik Üniversitesi, Ankara, Türkiye
+> **Yazar:** Nazrin VALIBAYLI · **Danışman:** İlker YONCACI — OSTİM Teknik Üniversitesi, Ankara, Türkiye
 
 ![iTransformer'da normalizasyonu kaldırmanın doğrulama ve test MSE'sine göreli etkisi](gorseller/sekil3_val_test_uyum.png)
 
