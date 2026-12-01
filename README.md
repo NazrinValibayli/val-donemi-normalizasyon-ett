@@ -8,7 +8,7 @@
 Aşağıdaki çalışmanın eksiksiz deney kodu, bileşen varyantları, ön-kayıtlı hipotez kartları, deney kuyrukları, koşum kayıtları ve analiz çıktıları:
 
 > **Ayrıştırma ve Normalizasyon Uzun-Ufuk Tahminini Ne Zaman Güçlendirir? PatchTST/iTransformer Üzerine Bir İnceleme**  
-> İlker Yoncacı, Ufuk Asıl*, Nazrin Valibayli — OSTİM Teknik Üniversitesi, Ankara, Türkiye
+> **Yazar:** Nazrin VALIBAYLI (`250801904@ostimteknik.edu.tr`) · **Danışman:** İlker YONCACI — OSTİM Teknik Üniversitesi, Ankara, Türkiye
 
 ![iTransformer'da normalizasyonu kaldırmanın doğrulama ve test MSE'sine göreli etkisi](gorseller/sekil3_val_test_uyum.png)
 
@@ -99,7 +99,7 @@ Aşağıdaki çalışmanın eksiksiz deney kodu, bileşen varyantları, ön-kay�
 | [`on_kayit/`](on_kayit/) | Koşumlardan önce yazılmış ön-kayıtlı hipotez kartları (`H01.md`–`H07.md`, `H04b.md`, `H04c.md`) ve karar sıralaması |
 | [`kuyruklar/`](kuyruklar/) | Her deney aşamasının tam komut kuyruğu (`.jsonl`) ve koşum öncesi beklenti dosyaları |
 | [`sonuclar/`](sonuclar/) | Replikasyon raporları, tur özetleri, beklenti kontrolleri, kayma istatistikleri (`kayma-val-test.csv`) ve liderlik tabloları |
-| [`kosumlar/`](kosumlar/) | Her koşumun hafif JSON yapılandırma ve metrik kayıtları (model ağırlıkları `.pth` içermez) |
+| [`kosumlar/`](kosumlar/) | 129 tam deney koşumunun hafif JSON yapılandırma ve metrik kayıtları arşivi (`kosum_kayitlari.zip`, 579 JSON; model ağırlıkları `.pth` içermez) |
 | [`veri/`](veri/) | Veri seti manifestosu ve indirme kaynakları (`data_manifest.md`; ham CSV'ler paylaşılmaz) |
 | [`ortam/`](ortam/) | Sabitlenmiş Python/PyTorch bağımlılıkları (`requirements.lock`), donanım profili ve kurulum kılavuzu |
 | [`gorseller/`](gorseller/) | Bu README'de kullanılan 5 yüksek çözünürlüklü Türkçe bulgu grafiği |
@@ -155,7 +155,7 @@ Tüm deneylerin birebir komutları ve tohumları [`kuyruklar/`](kuyruklar/) klas
 | Replikasyon kapısı raporları (PatchTST, DLinear, iTransformer) | `sonuclar/replikasyon-*.md` |
 | Beklenti ihlali ve karar zinciri (H04 → H04b → H04c) | `sonuclar/beklenti-ihlali-k4-tur1.md`, `sonuclar/karar.md` |
 | Kayma oranı tablosu (doğrulama ve test) | `sonuclar/kayma-val-test.csv`, `sonuclar/kayma-b2.md` |
-| Her koşumun JSON metrik kayıtları (129 tam koşum) | `kosumlar/` |
+| Her koşumun JSON metrik kayıtları (129 tam koşum, 579 JSON) | `kosumlar/kosum_kayitlari.zip` |
 
 ---
 
