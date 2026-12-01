@@ -1,0 +1,18 @@
+{
+ "_aciklama": "k5-h01-test — H01 TUT (val, zayıf) → H=720 test açılışı, 3 tohum, aynı tohumla tekrar (val_mse k4 koşumlarıyla eşleşmeli). | k5-h01-test-devam (2026-11-02): bellek kesintisi; s2021 BİTTİ (val bit-bit ✔), s2022 ÖLDÜ → kalan 2 koşum.",
+ "metrik": "val_mse",
+ "yon": "min",
+ "asama": {
+  "3": {
+   "aciklama": "test açılışı",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    }
+   ]
+  }
+ }
+}

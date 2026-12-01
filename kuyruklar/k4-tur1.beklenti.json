@@ -1,0 +1,519 @@
+{
+ "_aciklama": "ÖN-KAYIT 2026-10-25 (kartlar H01/H02/H04 yazıldıktan sonra, k4-tur1 koşumlarından önce). Metrik val_mse (test kilitli; varyantlar -test değil). Ebeveynler k3-etth1 kuyruğunda (aynı tohumlar, aynı komut eksi varyant değişikliği) → beklenti_kontrol yalnız aynı kuyruktaki koşumları gördüğü için yon_vs/tavan(referans) kuralları kullanılamaz; bunun yerine her kol için ebeveyn ortalamasına GÖRELİ aralık (_goreli: alt=alt_carpan×ebeveyn_ort, ust=ust_carpan×ebeveyn_ort) ön-kayıtlıdır. Çarpanlar kartlardan gelir ve DEĞİŞTİRİLMEZ; sayısal alt/ust k3 bitince ve k4-tur1 BAŞLAMADAN ÖNCE `python scripts/beklenti_ebeveyn_doldur.py --kok . --kuyruk k4-tur1` ile mekanik olarak doldurulur (yalnız ebeveyn değerlerine bakar). Doldurulmazsa yer tutucu [0.3,3.0] akıl sınırı geçerli kalır (zayıf kapı).",
+ "metrik": "val_mse",
+ "yon": "min",
+ "asama": {
+  "1": {
+   "aciklama": "DUMAN — her varyant 1 koşum, H96, tohum 2021, 1 epoch × 50 batch: çalışıyor, metrics.json standart, val_ var, test_ YOK",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "aralik",
+     "alt": 0.3,
+     "ust": 5.0,
+     "kaynak": "ETTh1 val normalize ölçek; 50 batch sonrası kaba akıl sınırı (k3 duman ölçeği)"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ÖN-UÇUŞ — H∈{96,336} × tohum {2021,2022}, tam eğitim; P: sonlu/seed/plasebo, E: kart yönü + tavan (ebeveyne göreli aralık)",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 5,
+     "ust": 4500
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-96",
+     "alt": 0.6591,
+     "ust": 0.70073,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.01,
+      "ebeveyn_ort": 0.693788,
+      "ebeveyn_degerler": {
+       "2021": 0.694064,
+       "2022": 0.693513
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-336",
+     "alt": 1.21717,
+     "ust": 1.29404,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.01,
+      "ebeveyn_ort": 1.281229,
+      "ebeveyn_degerler": {
+       "2021": 1.285229,
+       "2022": 1.277229
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-96",
+     "alt": 0.64218,
+     "ust": 0.68273,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.01,
+      "ebeveyn_ort": 0.675974,
+      "ebeveyn_degerler": {
+       "2021": 0.673217,
+       "2022": 0.678732
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-336",
+     "alt": 1.21083,
+     "ust": 1.2873,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.01,
+      "ebeveyn_ort": 1.274558,
+      "ebeveyn_degerler": {
+       "2021": 1.279015,
+       "2022": 1.270101
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-96",
+     "alt": 0.67597,
+     "ust": 1.68994,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 0.675974,
+      "ebeveyn_degerler": {
+       "2021": 0.673217,
+       "2022": 0.678732
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-336",
+     "alt": 1.27456,
+     "ust": 3.1864,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 1.274558,
+      "ebeveyn_degerler": {
+       "2021": 1.279015,
+       "2022": 1.270101
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "TAM — kalan 8 koşum/kart (H96,H336 s2023; H192,H720 × 3 tohum) → 4 ufuk × 3 tohum",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "min_kosum",
+     "n": 3
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-96",
+     "alt": 0.65992,
+     "ust": 1.04198,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 0.694652,
+      "ebeveyn_degerler": {
+       "2021": 0.694064,
+       "2022": 0.693513,
+       "2023": 0.696379
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-192",
+     "alt": 0.93996,
+     "ust": 1.48415,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-192-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 0.989432,
+      "ebeveyn_degerler": {
+       "2021": 0.988567,
+       "2022": 0.989457,
+       "2023": 0.990271
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-336",
+     "alt": 1.21365,
+     "ust": 1.91629,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 1.277529,
+      "ebeveyn_degerler": {
+       "2021": 1.285229,
+       "2022": 1.277229,
+       "2023": 1.27013
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h01-patchtst-ayr-ma25-etth1-720",
+     "alt": 1.48575,
+     "ust": 2.34592,
+     "kaynak": "H01 kartı: tavan >%5 iyileşme (literatur-cipa §6.8; xPatch T7 PatchTST* −%1.91) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H01",
+      "ebeveyn": "patchtst-etth1-720-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 1.563944,
+      "ebeveyn_degerler": {
+       "2021": 1.556189,
+       "2022": 1.572666,
+       "2023": 1.562976
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-96",
+     "alt": 0.64203,
+     "ust": 1.01373,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 0.675822,
+      "ebeveyn_degerler": {
+       "2021": 0.673217,
+       "2022": 0.678732,
+       "2023": 0.675518
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-192",
+     "alt": 0.93993,
+     "ust": 1.4841,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-192-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 0.989402,
+      "ebeveyn_degerler": {
+       "2021": 0.985522,
+       "2022": 0.990635,
+       "2023": 0.992048
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-336",
+     "alt": 1.21271,
+     "ust": 1.91481,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 1.276537,
+      "ebeveyn_degerler": {
+       "2021": 1.279015,
+       "2022": 1.270101,
+       "2023": 1.280495
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h02-itransformer-ayr-ma25-etth1-720",
+     "alt": 1.47942,
+     "ust": 2.33592,
+     "kaynak": "H02 kartı: tavan >%5 iyileşme (literatur-cipa §6.8) · kill: hücre >%1 kötü · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H02",
+      "ebeveyn": "itransformer-etth1-720-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 0.95,
+      "ust_carpan": 1.5,
+      "ebeveyn_ort": 1.557279,
+      "ebeveyn_degerler": {
+       "2021": 1.55293,
+       "2022": 1.561834,
+       "2023": 1.557073
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-96",
+     "alt": 0.67582,
+     "ust": 1.68956,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-96-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 0.675822,
+      "ebeveyn_degerler": {
+       "2021": 0.673217,
+       "2022": 0.678732,
+       "2023": 0.675518
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-192",
+     "alt": 0.9894,
+     "ust": 2.4735,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-192-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 0.989402,
+      "ebeveyn_degerler": {
+       "2021": 0.985522,
+       "2022": 0.990635,
+       "2023": 0.992048
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-336",
+     "alt": 1.27654,
+     "ust": 3.19134,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-336-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 1.276537,
+      "ebeveyn_degerler": {
+       "2021": 1.279015,
+       "2022": 1.270101,
+       "2023": 1.280495
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    },
+    {
+     "tur": "aralik",
+     "varyant": "h04-itransformer-revin-kapali-etth1-720",
+     "alt": 1.55728,
+     "ust": 3.8932,
+     "kaynak": "H04 kartı: beklenen kötüleşme +%3…+15 (PatchTST T11, literatur-cipa §6.3); ebeveynden iyi → İNCELE; >2.5× → kararsızlık (+%81.5 × ~2) · aşama 3: yalnız tavan/çöküş bekçisi; öldürme kararı leaderboard eşleştirilmiş Δ ile · YER TUTUCU [0.3,3.0] (ETTh1 val ölçeği akıl sınırı) — scripts/beklenti_ebeveyn_doldur.py k3 ebeveyn ort.'dan doldurur",
+     "_goreli": {
+      "hipotez": "H04",
+      "ebeveyn": "itransformer-etth1-720-rakip-test",
+      "ebeveyn_kuyruk": "k3-etth1",
+      "tohumlar": [
+       "2021",
+       "2022",
+       "2023"
+      ],
+      "alt_carpan": 1.0,
+      "ust_carpan": 2.5,
+      "ebeveyn_ort": 1.557279,
+      "ebeveyn_degerler": {
+       "2021": 1.55293,
+       "2022": 1.561834,
+       "2023": 1.557073
+      },
+      "dolduruldu": "2026-10-26 12:52"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "_aciklama": "k5-coklu — H04c (ön-kayıt 2026-10-27 17:00): iTransformer ± normalizasyon, 4 yeni veri × H{96,720} × 3 tohum, test AÇIK (K5). Ebeveyn değerleri bilinmediğinden (yeni veri setleri) aralık kuralı yok; kapı yalnız mekanik; test_mse replikasyon kontrolü (iTransformer Tablo 10 ±%10) H04c kartına göre koşum SONRASI ayrıca yapılır. + ETTh1 H04b test açılışı (96/720 × 3 tohum; aynı tohumla tekrar → val_mse H04b koşumlarıyla eşleşmeli). | k5-coklu-devam: 19:30 bellek kesintisi sonrası kalan 40 koşum (aşama 2 = Weather 4; ilk 14 aşama-2 koşumu + 2 duman k5-coklu da BİTTİ). | k5-coklu-devam2 (21:40): weather-96 normsuz s2021 60 dk zaman sınırına takıldı (rc=98) → Weather satırlarının sınırı 180 dk; kuyruk şef tarafından durduruldu (weather-720 eb yeni başlamıştı). | k5-coklu-devam3 (23:15): bellek kesintisi, weather-720 eb ÖLDÜ. | k5-coklu-devam4 (2026-10-29 00:3x): bellek kesintisi; devam3'ün ilk 12 koşumu BİTTİ (aşama 2 kapısı GEÇTİ), ettm2-720-rakip-test s2022 ÖLDÜ → kalan 26 koşum (aşama 3).",
+ "metrik": "val_mse",
+ "yon": "min",
+ "asama": {
+  "1": {
+   "aciklama": "duman (1 epoch, 50 batch): boru hattı + süre ölçümü",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    }
+   ]
+  },
+  "2": {
+   "aciklama": "ön-uçuş: tohum 2021, 16 hücre",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 5,
+     "ust": 5400
+    },
+    {
+     "tur": "min_kosum",
+     "n": 2
+    }
+   ]
+  },
+  "3": {
+   "aciklama": "tam: tohum 2022–2023",
+   "kurallar": [
+    {
+     "tur": "sonlu"
+    },
+    {
+     "tur": "kollar_farkli"
+    },
+    {
+     "tur": "ikincil_aralik",
+     "metrik": "egitim_sure_sn",
+     "alt": 5,
+     "ust": 5400
+    },
+    {
+     "tur": "farkli_seedler_farkli"
+    }
+   ]
+  }
+ }
+}
